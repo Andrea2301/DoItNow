@@ -75,6 +75,5 @@
     <SolidColorBrush x:Key="TaskCardMediumTextBrush" Color="#FFFFFF"/>
     <SolidColorBrush x:Key="TaskCardLowTextBrush" Color="#E6E8FA"/>
     <SolidColorBrush x:Key="CheckboxBorderBrush" Color="#6F73A0"/>
-    <SolidColorBrush x:Key="BellBrush" Color="#3A3E68"/>
 
 </ResourceDictionary>

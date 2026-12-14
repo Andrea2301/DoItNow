@@ -414,35 +414,6 @@ namespace DoItNow
 
         #endregion
 
-        #region Header actions
-
-        private void BellButton_Click(object sender, MouseButtonEventArgs e)
-        {
-            if (DataContext is MainViewModel vm)
-            {
-                var pending = vm.Dashboard.PendingCount;
-                var overdue = vm.Dashboard.OverdueCount;
-
-                var message = pending == 0
-                    ? Loc.T("Todo al día. Disfruta el momento. 🌿")
-                    : Loc.F("Tienes {0} tareas pendientes", pending) +
-                      (overdue > 0 ? Loc.F(" y {0} vencidas.", overdue) : ".");
-
-                ToastService.Info(message, Loc.T("Notificaciones"));
-            }
-        }
-
-        private void AvatarButton_Click(object sender, MouseButtonEventArgs e)
-        {
-            if (DataContext is MainViewModel vm)
-            {
-                vm.NavigateToSettingsCommand.Execute(null);
-                ToastService.Info(Loc.T("Ajusta la IA, el tema y los datos de demostración."), Loc.T("Configuración"));
-            }
-        }
-
-        #endregion
-
         #region Board drag and drop
 
         private Point _taskDragStart;

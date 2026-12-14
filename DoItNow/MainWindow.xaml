@@ -251,19 +251,6 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Selector de tema del encabezado -->
-        <Style x:Key="HeaderThemeCombo" TargetType="ComboBox" BasedOn="{StaticResource CleanComboBox}">
-            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}"/>
-            <Setter Property="Foreground" Value="{DynamicResource HeaderSubtleBrush}"/>
-            <Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="FontSize" Value="11"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Padding" Value="10,5,24,5"/>
-            <Setter Property="Height" Value="32"/>
-            <Setter Property="Cursor" Value="Hand"/>
-        </Style>
-
         <!-- Tira de días de la semana -->
         <Style x:Key="DayChipBorder" TargetType="Border">
             <Setter Property="Background" Value="Transparent"/>
@@ -441,28 +428,12 @@
 
               
 
-                <!-- Right: Dark/Light Pill, Bell, Avatar, Window Controls -->
+                <!-- Right: Avatar & Window Controls -->
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <!-- Theme selector -->
-                    <ComboBox Style="{StaticResource HeaderThemeCombo}"
-                              Width="140" Margin="0,0,12,0"
-                              ItemsSource="{Binding AvailableThemes}"
-                              SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
-                              DisplayMemberPath="LocalizedDisplayName"
-                              loc:Loc.Tip="Cambiar el tema de la aplicación"/>
-
-                    <!-- Notification Bell -->
-                    <Border Width="32" Height="32" CornerRadius="16" Background="{DynamicResource BellBrush}"
-                            Margin="0,0,10,0" Cursor="Hand" loc:Loc.Tip="Notificaciones"
-                            MouseLeftButtonUp="BellButton_Click">
-                        <TextBlock Text="🔔" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-
                     <!-- User Avatar -->
                     <Border Width="32" Height="32" CornerRadius="16" Background="#FFDAA5"
-                            Margin="0,0,16,0" Cursor="Hand"
-                            ToolTip="{Binding ProfileName}"
-                            MouseLeftButtonUp="AvatarButton_Click">
+                            Margin="0,0,16,0"
+                            ToolTip="{Binding ProfileName}">
                         <TextBlock Text="{Binding ProfileInitial}" FontSize="14" FontWeight="Bold"
                                    Foreground="#20213A"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>

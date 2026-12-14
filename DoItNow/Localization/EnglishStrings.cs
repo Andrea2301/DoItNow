@@ -59,8 +59,6 @@ namespace DoItNow.Localization
                 ["DoItNow - TimeFrame"] = "DoItNow - TimeFrame",
 
                 // ── Tooltips de la ventana principal ────────────────────────
-                ["Cambiar el tema de la aplicación"] = "Change the app theme",
-                ["Notificaciones"] = "Notifications",
                 ["Minimizar"] = "Minimize",
                 ["Maximizar / Restaurar"] = "Maximize / Restore",
                 ["Cerrar"] = "Close",
@@ -730,12 +728,6 @@ namespace DoItNow.Localization
                 ["🔐  Bóveda de claves"] = "🔐  Key vault",
                 ["🤖  Asistente IA"] = "🤖  AI assistant",
                 ["⚙️  Configuración"] = "⚙️  Settings",
-                ["Todo al día. Disfruta el momento. 🌿"] =
-                    "All caught up. Enjoy the moment. 🌿",
-                ["Tienes {0} tareas pendientes"] = "You have {0} pending tasks",
-                [" y {0} vencidas."] = " and {0} overdue.",
-                ["Ajusta la IA, el tema y los datos de demostración."] =
-                    "Adjust the AI, theme and demo data.",
                 ["tu perfil"] = "your profile",
                 ["¿Cerrar la sesión de «{0}»?\n\nTus datos se guardan y podrás volver a entrar desde la pantalla de perfiles."] =
                     "Sign out of “{0}”?\n\nYour data is saved and you can sign in again from the profiles screen.",
