@@ -98,6 +98,7 @@ namespace DoItNow.Services
         {
             return await _context.Tasks
                 .Include(t => t.SubTasks)
+                .Where(t => t.DeletedAt == null)
                 .OrderBy(t => t.IsCompleted)
                 .ThenByDescending(t => t.Priority)
                 .ThenBy(t => t.DueDate)
@@ -108,7 +109,7 @@ namespace DoItNow.Services
         {
             return await _context.Tasks
                 .Include(t => t.SubTasks)
-                .Where(t => !t.IsCompleted)
+                .Where(t => !t.IsCompleted && t.DeletedAt == null)
                 .OrderByDescending(t => t.Priority)
                 .ThenBy(t => t.DueDate)
                 .ToListAsync();
@@ -118,7 +119,7 @@ namespace DoItNow.Services
         {
             return await _context.Tasks
                 .Include(t => t.SubTasks)
-                .Where(t => t.State == state)
+                .Where(t => t.State == state && t.DeletedAt == null)
                 .OrderByDescending(t => t.Priority)
                 .ThenBy(t => t.DueDate)
                 .ToListAsync();
@@ -142,9 +143,10 @@ namespace DoItNow.Services
         public async Task DeleteTaskAsync(int taskId)
         {
             var task = await _context.Tasks.FindAsync(taskId);
-            if (task != null)
+            if (task != null && task.DeletedAt == null)
             {
-                _context.Tasks.Remove(task);
+                task.DeletedAt = DateTime.Now;
+                task.UpdatedAt = DateTime.Now;
                 await _context.SaveChangesAsync();
             }
         }
@@ -152,7 +154,7 @@ namespace DoItNow.Services
         public async Task ToggleCompleteAsync(int taskId)
         {
             var task = await _context.Tasks.FindAsync(taskId);
-            if (task != null)
+            if (task != null && task.DeletedAt == null)
             {
                 task.IsCompleted = !task.IsCompleted;
                 task.UpdatedAt = DateTime.Now;
@@ -168,7 +170,7 @@ namespace DoItNow.Services
         public async Task MarkCompletedAsync(int taskId)
         {
             var task = await _context.Tasks.FindAsync(taskId);
-            if (task == null || task.IsCompleted)
+            if (task == null || task.IsCompleted || task.DeletedAt != null)
                 return;
 
             task.IsCompleted = true;
@@ -179,7 +181,7 @@ namespace DoItNow.Services
         public async Task UpdateTaskStateAsync(int taskId, State newState)
         {
             var task = await _context.Tasks.FindAsync(taskId);
-            if (task != null)
+            if (task != null && task.DeletedAt == null)
             {
                 task.State = newState;
                 task.UpdatedAt = DateTime.Now;
@@ -233,23 +235,24 @@ namespace DoItNow.Services
         {
             return await _context.Tasks.CountAsync(
                 t => t.IsCompleted && t.CompletedAt.HasValue &&
-                     t.CompletedAt.Value.Date == DateTime.Today);
+                     t.CompletedAt.Value.Date == DateTime.Today &&
+                     t.DeletedAt == null);
         }
 
         public async Task<int> GetPendingCountAsync()
         {
-            return await _context.Tasks.CountAsync(t => !t.IsCompleted);
+            return await _context.Tasks.CountAsync(t => !t.IsCompleted && t.DeletedAt == null);
         }
 
         public async Task<int> GetActiveCountAsync()
         {
-            return await _context.Tasks.CountAsync(t => t.State == State.Active);
+            return await _context.Tasks.CountAsync(t => t.State == State.Active && t.DeletedAt == null);
         }
 
         public async Task<int> GetOverdueCountAsync()
         {
             return await _context.Tasks.CountAsync(
-                t => !t.IsCompleted && t.DueDate.Date < DateTime.Today);
+                t => !t.IsCompleted && t.DueDate.Date < DateTime.Today && t.DeletedAt == null);
         }
 
         /// <summary>Tareas abiertas cuya fecha límite es hoy.</summary>
@@ -257,12 +260,12 @@ namespace DoItNow.Services
         {
             var today = DateTime.Today;
             return await _context.Tasks.CountAsync(
-                t => !t.IsCompleted && t.DueDate.Date == today);
+                t => !t.IsCompleted && t.DueDate.Date == today && t.DeletedAt == null);
         }
 
         public async Task<int> GetTotalCountAsync()
         {
-            return await _context.Tasks.CountAsync();
+            return await _context.Tasks.CountAsync(t => t.DeletedAt == null);
         }
     }
 }

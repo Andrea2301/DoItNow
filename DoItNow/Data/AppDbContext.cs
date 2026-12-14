@@ -193,6 +193,31 @@ namespace DoItNow.Data
             }
             catch { }
 
+            // Borrado lógico para la papelera (compatibilidad con bases existentes).
+            try
+            {
+                Database.ExecuteSqlRaw("ALTER TABLE Tasks ADD COLUMN DeletedAt TEXT NULL;");
+            }
+            catch { }
+
+            try
+            {
+                Database.ExecuteSqlRaw("ALTER TABLE CodeNotes ADD COLUMN DeletedAt TEXT NULL;");
+            }
+            catch { }
+
+            try
+            {
+                Database.ExecuteSqlRaw("ALTER TABLE VaultEntries ADD COLUMN DeletedAt TEXT NULL;");
+            }
+            catch { }
+
+            try
+            {
+                Database.ExecuteSqlRaw("ALTER TABLE VaultAttachments ADD COLUMN DeletedAt TEXT NULL;");
+            }
+            catch { }
+
             // Tablas adicionales si no se crearon
             Database.ExecuteSqlRaw(@"
                 CREATE TABLE IF NOT EXISTS SubTasks (

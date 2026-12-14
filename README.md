@@ -35,7 +35,10 @@ required.
   other formats locally: 26 routes, batch queue, preview, page/sheet/delimiter selection.
   Nothing is uploaded.
 - **Local profiles** — separate workspaces per person, each with its own database,
-  settings, chat history and vault, plus an optional password.
+  settings, chat history and vault, plus an optional password and a delete action on
+  every profile card.
+- **Trash** — deleted tasks, notes, vault entries and vault attachments are kept until
+  you restore them or empty the trash manually.
 - **Desktop widget** — a frameless panel with the clock, today's progress, task counters
   and quick add; movable, pinnable and independently themed.
 - **Nine themes and two languages** — switch palettes and Spanish/English instantly from

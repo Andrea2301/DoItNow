@@ -243,30 +243,45 @@ namespace DoItNow.Views
             }
         }
 
-        private void DeleteProfile_Click(object sender, RoutedEventArgs e)
-        {
-            if (_selectedProfile is null) return;
+        private void DeleteProfile_Click(object sender, RoutedEventArgs e) =>
+            DeleteProfileAndData(_selectedProfile);
 
-            var name = _selectedProfile.DisplayName;
+        private void DeleteProfileCard_Click(object sender, RoutedEventArgs e)
+        {
+            // Evita que el clic en la papelera abra también el perfil.
+            e.Handled = true;
+
+            if (sender is FrameworkElement { Tag: AppProfile profile })
+                DeleteProfileAndData(profile);
+        }
+
+        private void DeleteProfileAndData(AppProfile? profile)
+        {
+            if (profile is null) return;
 
             var confirmed = DialogService.Confirm(
                 Loc.T("Eliminar perfil"),
                 Loc.F(
                     "¿Eliminar el perfil «{0}» y todos sus datos?\n\nSe borrarán sus tareas, notas, historial de chat y bóveda. Esta acción no se puede deshacer.",
-                    name));
+                    profile.DisplayName));
 
             if (!confirmed) return;
 
             try
             {
-                _profileService.DeleteProfile(_selectedProfile, deleteData: true);
-                _selectedProfile = null;
+                _profileService.DeleteProfile(profile, deleteData: true);
+
+                if (_selectedProfile != null && _selectedProfile.Id == profile.Id)
+                    _selectedProfile = null;
+
                 ReloadProfiles();
                 FocusDefault();
             }
             catch (Exception ex)
             {
-                ShowUnlockMessage(Loc.F("No se pudo eliminar el perfil: {0}", ex.Message), isError: true);
+                DialogService.Error(
+                    Loc.T("No se pudo eliminar el perfil"),
+                    Loc.F("No se pudo eliminar el perfil: {0}", ex.Message));
             }
         }
 

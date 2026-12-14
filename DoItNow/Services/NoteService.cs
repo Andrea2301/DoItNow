@@ -90,6 +90,7 @@ LIMIT 14;
         {
             return await _context.CodeNotes
                 .AsNoTracking()
+                .Where(n => n.DeletedAt == null)
                 .OrderByDescending(n => n.UpdatedAt)
                 .ToListAsync();
         }
@@ -113,12 +114,14 @@ LIMIT 14;
         public async Task DeleteAsync(int noteId)
         {
             var note = await _context.CodeNotes.FindAsync(noteId);
-            if (note == null) return;
+            if (note == null || note.DeletedAt != null) return;
 
-            _context.CodeNotes.Remove(note);
+            note.DeletedAt = DateTime.Now;
+            note.UpdatedAt = DateTime.Now;
             await _context.SaveChangesAsync();
         }
 
-        public async Task<int> CountAsync() => await _context.CodeNotes.CountAsync();
+        public async Task<int> CountAsync() =>
+            await _context.CodeNotes.CountAsync(n => n.DeletedAt == null);
     }
 }

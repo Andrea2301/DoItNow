@@ -26,6 +26,9 @@ namespace DoItNow.Models
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
+        /// <summary>Marca de borrado lógico para la papelera; null significa activo.</summary>
+        public DateTime? DeletedAt { get; set; }
+
         public VaultEntry? Entry { get; set; }
 
         /// <summary>Tamaño legible para la interfaz. No se persiste.</summary>

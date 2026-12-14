@@ -159,7 +159,7 @@ public class VaultServiceTests
     }
 
     [Fact]
-    public async Task DeleteEntry_RemovesItsAttachments()
+    public async Task DeleteEntry_HidesEntryAndKeepsAttachmentsForTrash()
     {
         using var env = new TestEnvironment();
         var vault = await CreateUnlockedVaultAsync();
@@ -172,8 +172,11 @@ public class VaultServiceTests
         await vault.DeleteEntryAsync(entry.Id);
 
         await using var db = new AppDbContext();
-        Assert.Equal(0, await db.VaultEntries.CountAsync());
-        Assert.Equal(0, await db.VaultAttachments.CountAsync());
+        Assert.Equal(0, await db.VaultEntries.CountAsync(e => e.DeletedAt == null));
+        Assert.Equal(1, await db.VaultEntries.CountAsync(e => e.DeletedAt != null));
+
+        // La papelera conserva los adjuntos para poder restaurar la entrada.
+        Assert.Equal(2, await db.VaultAttachments.CountAsync(a => a.DeletedAt == null));
     }
 
     [Fact]

@@ -197,6 +197,42 @@ namespace DoItNow.Localization
                 ["Cambiar contraseña"] = "Change password",
                 ["Quitar contraseña"] = "Remove password",
                 ["Eliminar perfil"] = "Delete profile",
+
+                // ── Papelera ────────────────────────────────────────────────
+                ["DoItNow — Papelera"] = "DoItNow — Trash",
+                ["Papelera"] = "Trash",
+                ["Recupera lo que borraste por error o elimínalo definitivamente."] =
+                    "Recover what you deleted by mistake or remove it for good.",
+                ["Restaurar"] = "Restore",
+                ["Eliminar definitivamente"] = "Delete permanently",
+                ["La papelera está vacía"] = "The trash is empty",
+                ["Lo que elimines aparecerá aquí hasta que vacíes la papelera."] =
+                    "Anything you delete will appear here until you empty the trash.",
+                ["Se conserva hasta que lo vacíes."] = "Kept until you empty it.",
+                ["Vaciar papelera"] = "Empty trash",
+                ["Restaura tareas, notas, entradas de bóveda y adjuntos que borraste por error."] =
+                    "Restore tasks, notes, vault entries and attachments you deleted by mistake.",
+                ["Abrir papelera"] = "Open trash",
+                ["No se pudo eliminar el perfil"] = "Could not delete the profile",
+                ["1 elemento"] = "1 item",
+                ["{0} elementos"] = "{0} items",
+                ["❌ No se pudo cargar la papelera: {0}"] = "❌ Could not load the trash: {0}",
+                ["✓ Se restauró «{0}»."] = "✓ Restored \"{0}\".",
+                ["❌ No se pudo restaurar: {0}"] = "❌ Could not restore: {0}",
+                ["¿Eliminar «{0}» definitivamente? Esta acción no se puede deshacer."] =
+                    "Delete \"{0}\" permanently? This action cannot be undone.",
+                ["🗑 «{0}» eliminado definitivamente."] = "🗑 \"{0}\" permanently deleted.",
+                ["¿Vaciar la papelera? Se eliminarán definitivamente todos los elementos. Esta acción no se puede deshacer."] =
+                    "Empty the trash? All items will be permanently deleted. This action cannot be undone.",
+                ["🗑 Papelera vaciada."] = "🗑 Trash emptied.",
+                ["❌ No se pudo vaciar la papelera: {0}"] = "❌ Could not empty the trash: {0}",
+                ["Tarea"] = "Task",
+                ["Nota"] = "Note",
+                ["Entrada de bóveda"] = "Vault entry",
+                ["Adjunto"] = "Attachment",
+                ["En «{0}»"] = "In \"{0}\"",
+                ["Eliminado el {0}"] = "Deleted on {0}",
+                ["Variable"] = "Variable",
                 ["Nuevo perfil"] = "New profile",
                 ["Cada perfil guarda sus tareas, notas y bóveda en su propia base."] =
                     "Each profile keeps its tasks, notes and vault in its own database.",

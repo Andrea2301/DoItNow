@@ -425,6 +425,16 @@ namespace DoItNow.ViewModels
         /// <summary>Abre Configuración desde la guía de IA.</summary>
         public void OpenSettingsFromGuide() => NavigateToSettings();
 
+        /// <summary>Recarga las secciones que pueden haber cambiado tras usar la papelera.</summary>
+        public void RefreshAfterTrash()
+        {
+            _ = Tasks.RefreshAsync();
+            _ = Notes.LoadNotesAsync();
+            if (Vault.IsUnlocked)
+                _ = Vault.LoadEntriesAsync();
+            _ = Dashboard.LoadStatsAsync();
+        }
+
         /// <summary>Título de la sección activa en el idioma actual.</summary>
         private void RefreshSectionTitle()
         {

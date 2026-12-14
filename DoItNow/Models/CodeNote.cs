@@ -14,6 +14,9 @@ namespace DoItNow.Models
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime UpdatedAt { get; set; } = DateTime.Now;
 
+        /// <summary>Marca de borrado lógico para la papelera; null significa activo.</summary>
+        public DateTime? DeletedAt { get; set; }
+
         public string LanguageIcon => Language switch
         {
             "C#" => "C#",

@@ -213,11 +213,13 @@ namespace DoItNow.Services
             using var db = new AppDbContext();
             var entries = await db.VaultEntries
                 .AsNoTracking()
+                .Where(e => e.DeletedAt == null)
                 .OrderBy(e => e.Title)
                 .ToListAsync();
 
             var attachments = await db.VaultAttachments
                 .AsNoTracking()
+                .Where(a => a.DeletedAt == null)
                 .OrderBy(a => a.FileName)
                 .Select(a => new VaultAttachment
                 {
@@ -261,6 +263,8 @@ namespace DoItNow.Services
             {
                 target = await db.VaultEntries.FindAsync(entry.Id)
                     ?? throw new InvalidOperationException(Loc.T("La entrada ya no existe."));
+                if (target.DeletedAt != null)
+                    throw new InvalidOperationException(Loc.T("La entrada ya no existe."));
             }
 
             target.Title = entry.Title.Trim();
@@ -283,16 +287,12 @@ namespace DoItNow.Services
 
             using var db = new AppDbContext();
             var entry = await db.VaultEntries.FindAsync(entryId);
-            if (entry == null) return;
+            if (entry == null || entry.DeletedAt != null) return;
 
-            var attachments = await db.VaultAttachments
-                .Where(a => a.VaultEntryId == entryId)
-                .ToListAsync();
-
-            if (attachments.Count > 0)
-                db.VaultAttachments.RemoveRange(attachments);
-
-            db.VaultEntries.Remove(entry);
+            // La papelera conserva la entrada y sus adjuntos; el borrado definitivo
+            // se hace desde TrashService.
+            entry.DeletedAt = DateTime.Now;
+            entry.UpdatedAt = DateTime.Now;
             await db.SaveChangesAsync();
         }
 
@@ -312,7 +312,7 @@ namespace DoItNow.Services
                 safeName = "archivo.bin";
 
             using var db = new AppDbContext();
-            if (!await db.VaultEntries.AnyAsync(e => e.Id == entryId))
+            if (!await db.VaultEntries.AnyAsync(e => e.Id == entryId && e.DeletedAt == null))
                 throw new InvalidOperationException(Loc.T("La entrada ya no existe."));
 
             var attachment = new VaultAttachment
@@ -344,7 +344,7 @@ namespace DoItNow.Services
             using var db = new AppDbContext();
             var attachment = await db.VaultAttachments
                 .AsNoTracking()
-                .FirstOrDefaultAsync(a => a.Id == attachmentId)
+                .FirstOrDefaultAsync(a => a.Id == attachmentId && a.DeletedAt == null)
                 ?? throw new InvalidOperationException(Loc.T("El archivo adjunto ya no existe."));
 
             return CryptoService.DecryptFromBlob(attachment.EncryptedContent, _key!);
@@ -356,9 +356,9 @@ namespace DoItNow.Services
 
             using var db = new AppDbContext();
             var attachment = await db.VaultAttachments.FindAsync(attachmentId);
-            if (attachment == null) return;
+            if (attachment == null || attachment.DeletedAt != null) return;
 
-            db.VaultAttachments.Remove(attachment);
+            attachment.DeletedAt = DateTime.Now;
             await db.SaveChangesAsync();
         }
 
@@ -472,7 +472,9 @@ namespace DoItNow.Services
                 throw new InvalidOperationException(Loc.T("La exportación no contiene entradas."));
 
             using var db = new AppDbContext();
-            var existing = await db.VaultEntries.ToListAsync();
+            var existing = await db.VaultEntries
+                .Where(e => e.DeletedAt == null)
+                .ToListAsync();
             var imported = 0;
 
             foreach (var item in payload.Entries)
@@ -520,7 +522,8 @@ namespace DoItNow.Services
 
                         var previous = await db.VaultAttachments
                             .FirstOrDefaultAsync(a => a.VaultEntryId == target.Id &&
-                                                      a.FileName == attachment.FileName);
+                                                      a.FileName == attachment.FileName &&
+                                                      a.DeletedAt == null);
                         if (previous != null)
                             db.VaultAttachments.Remove(previous);
 

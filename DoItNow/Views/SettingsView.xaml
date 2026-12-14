@@ -340,6 +340,35 @@
                     </Grid>
                 </Border>
 
+                <!-- Section 6: Trash -->
+                <Border Background="{DynamicResource SurfaceAltBrush}" CornerRadius="18" Padding="20" Margin="0,0,0,18">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <fa:IconImage Icon="Trash" Width="16" Height="16" Foreground="{DynamicResource DangerTextBrush}" Margin="0,0,8,0"/>
+                                <TextBlock loc:Loc.Tr="Papelera" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            </StackPanel>
+                            <TextBlock loc:Loc.Tr="Restaura tareas, notas, entradas de bóveda y adjuntos que borraste por error."
+                                       FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <Button Grid.Column="1" Click="OpenTrash_Click"
+                                Background="{DynamicResource SurfaceMutedBrush}" BorderThickness="0"
+                                Cursor="Hand" Padding="18,10" VerticalAlignment="Center">
+                            <Button.Resources><Style TargetType="Border"><Setter Property="CornerRadius" Value="12"/></Style></Button.Resources>
+                            <StackPanel Orientation="Horizontal">
+                                <fa:IconImage Icon="Trash" Width="12" Height="12" Foreground="{DynamicResource TextOnMutedBrush}" Margin="0,0,7,0"/>
+                                <TextBlock loc:Loc.Tr="Abrir papelera" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource TextOnMutedBrush}"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Border>
+
                 <!-- Status Feedback & Save Button -->
                 <Grid Margin="0,4,0,12">
                     <Grid.ColumnDefinitions>

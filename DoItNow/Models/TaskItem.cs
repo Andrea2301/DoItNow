@@ -61,6 +61,9 @@ namespace DoItNow.Models
         public DateTime? UpdatedAt { get; set; }
         public DateTime? CompletedAt { get; set; }
 
+        /// <summary>Marca de borrado lógico para la papelera; null significa activo.</summary>
+        public DateTime? DeletedAt { get; set; }
+
         /// <summary>Vencida: no completada y con fecha anterior a hoy.</summary>
         public bool IsOverdue => !IsCompleted && DueDate.Date < DateTime.Today;
 
