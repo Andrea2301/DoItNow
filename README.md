@@ -75,6 +75,14 @@ tools, trash and the desktop widget. More stills in
 
 ## Getting started
 
+### Download
+
+Grab the latest portable build from the
+[releases page](https://github.com/Andrea2301/To-do/releases/latest): Windows x64,
+framework-dependent, no installer and no administrator rights. It needs the
+[.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0). Unzip and run
+`DoItNow.exe`.
+
 ### Requirements
 
 - Windows 10 or newer
