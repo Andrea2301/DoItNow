@@ -25,8 +25,8 @@ required.
 
 <img alt="DoItNow demo tour" src="docs/screenshots/demo.gif" width="820">
 
-A 20-second tour: local profiles, dashboard, tasks, code notes, key vault, document
-tools, trash and the desktop widget. More stills in
+A quick tour: local profiles, dashboard, tasks, code notes, key vault, document tools,
+trash and the desktop widget. More stills in
 [`docs/screenshots/`](docs/screenshots/).
 
 ---
