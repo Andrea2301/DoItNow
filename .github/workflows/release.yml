@@ -65,5 +65,5 @@ jobs:
             Dropbox or desktop Drive and your sync client uploads the password-protected
             `.ditvault` files. Google Drive is also available as an optional second
             destination using your own free OAuth client — see the
-            [Google Drive setup](https://github.com/Andrea2301/To-do#google-drive-setup)
+            [Google Drive setup](https://github.com/Andrea2301/DoItNow#google-drive-setup)
             section of the README for the five-step configuration.

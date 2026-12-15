@@ -15,8 +15,8 @@ required.
   <img alt="MVVM" src="https://img.shields.io/badge/Pattern-MVVM-CCF658?logoColor=black">
   <img alt="SQLite" src="https://img.shields.io/badge/Data-SQLite%20%2B%20EF%20Core-003B57?logo=sqlite&logoColor=white">
   <img alt="AI" src="https://img.shields.io/badge/AI-Ollama%20%7C%20Groq-7C6BFF">
-  <a href="https://github.com/Andrea2301/To-do/actions/workflows/build.yml"><img alt="Build" src="https://github.com/Andrea2301/To-do/actions/workflows/build.yml/badge.svg?branch=main"></a>
-  <a href="https://github.com/Andrea2301/To-do/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Andrea2301/To-do?label=release&color=7C6BFF"></a>
+  <a href="https://github.com/Andrea2301/DoItNow/actions/workflows/build.yml"><img alt="Build" src="https://github.com/Andrea2301/DoItNow/actions/workflows/build.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Andrea2301/DoItNow/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Andrea2301/DoItNow?label=release&color=7C6BFF"></a>
 </p>
 
 ---
@@ -78,7 +78,7 @@ trash and the desktop widget. More stills in
 ### Download
 
 Grab the latest portable build from the
-[releases page](https://github.com/Andrea2301/To-do/releases/latest): Windows x64,
+[releases page](https://github.com/Andrea2301/DoItNow/releases/latest): Windows x64,
 framework-dependent, no installer and no administrator rights. It needs the
 [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0). Unzip and run
 `DoItNow.exe`.
@@ -93,8 +93,8 @@ framework-dependent, no installer and no administrator rights. It needs the
 ### Build and run
 
 ```powershell
-git clone https://github.com/Andrea2301/To-do.git
-cd To-do
+git clone https://github.com/Andrea2301/DoItNow.git
+cd DoItNow
 dotnet restore DoItNow/DoItNow.csproj
 dotnet build DoItNow/DoItNow.csproj
 dotnet run --project DoItNow/DoItNow.csproj
