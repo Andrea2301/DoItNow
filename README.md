@@ -15,7 +15,19 @@ required.
   <img alt="MVVM" src="https://img.shields.io/badge/Pattern-MVVM-CCF658?logoColor=black">
   <img alt="SQLite" src="https://img.shields.io/badge/Data-SQLite%20%2B%20EF%20Core-003B57?logo=sqlite&logoColor=white">
   <img alt="AI" src="https://img.shields.io/badge/AI-Ollama%20%7C%20Groq-7C6BFF">
+  <a href="https://github.com/Andrea2301/To-do/actions/workflows/build.yml"><img alt="Build" src="https://github.com/Andrea2301/To-do/actions/workflows/build.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Andrea2301/To-do/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Andrea2301/To-do?label=release&color=7C6BFF"></a>
 </p>
+
+---
+
+## Demo
+
+<img alt="DoItNow demo tour" src="docs/screenshots/demo.gif" width="820">
+
+A 20-second tour: local profiles, dashboard, tasks, code notes, key vault, document
+tools, trash and the desktop widget. More stills in
+[`docs/screenshots/`](docs/screenshots/).
 
 ---
 
@@ -43,8 +55,6 @@ required.
   and quick add; movable, pinnable and independently themed.
 - **Nine themes and two languages** — switch palettes and Spanish/English instantly from
   Settings. The choice is persisted per machine.
-
-Selected screenshots live in [`docs/screenshots/`](docs/screenshots/).
 
 ---
 
